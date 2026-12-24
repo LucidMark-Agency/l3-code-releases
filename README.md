@@ -4,22 +4,30 @@ Pracovní aplikace týmu LucidMark pro Windows, Mac a Linux. K přihlášení je
 
 **[Stáhnout nejnovější verzi](https://github.com/LucidMark-Agency/l3-code-releases/releases/latest)**
 
-| Systém                    | Soubor                      |
-| ------------------------- | --------------------------- |
-| Windows                   | `L3-Code-…-x64.exe`         |
-| Mac s procesorem Apple    | `L3-Code-…-arm64.dmg`       |
-| Mac s procesorem Intel    | `L3-Code-…-x64.dmg`         |
-| Ubuntu, Debian            | `L3-Code-…-amd64.deb`       |
-| Ostatní Linux             | `L3-Code-x86_64.AppImage`   |
+| Systém         | Soubor                     |
+| -------------- | -------------------------- |
+| Windows        | `L3-Code-…-x64.exe`        |
+| Mac            | [instalace příkazem](#mac) |
+| Ubuntu, Debian | `L3-Code-…-amd64.deb`      |
+| Ostatní Linux  | `L3-Code-x86_64.AppImage`  |
 
 Ostatní soubory ve vydání slouží automatickým aktualizacím.
 
-## První spuštění
+## Mac
 
-Instalátory zatím nejsou podepsané, proto se systém napoprvé zeptá.
+Otevřete Terminál, vložte tento příkaz a potvrďte klávesou Enter. Aplikaci stáhne, ověří, nainstaluje a otevře. Další verze si už stahuje sama.
 
-- **Windows:** v okně SmartScreen zvolte „Další informace“ a „Přesto spustit“.
-- **Mac:** aplikaci přesuňte do složky Aplikace a zkuste ji otevřít. Potom v Nastavení systému, Soukromí a zabezpečení, zvolte „Přesto otevřít“.
+```sh
+curl -fsSL https://raw.githubusercontent.com/LucidMark-Agency/l3-code-releases/main/instalace-mac.sh | bash
+```
+
+Příkazem se instaluje proto, že aplikace nemá placený podpis od Applu a macOS by soubor stažený prohlížečem zablokoval. Skript [instalace-mac.sh](instalace-mac.sh) si můžete přečíst.
+
+Kdo má na Macu verzi 1.0.0, spustí příkaz ještě jednou. Potom se aplikace aktualizuje sama.
+
+## Windows
+
+Při první instalaci se objeví okno SmartScreen. Zvolte „Další informace“ a „Přesto spustit“.
 
 ## Původ a licence
 
