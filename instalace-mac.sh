@@ -29,12 +29,12 @@ nainstaluj() {
   fi
 
   echo "Stahuji $soubor"
-  curl -fL --progress-bar "$zdroj/$soubor" -o "$slozka/$soubor"
-  if [ "$(openssl dgst -sha512 -binary "$slozka/$soubor" | openssl base64 -A)" != "$otisk" ]; then
+  curl -fL --progress-bar "$zdroj/$soubor" -o "$slozka/balicek.zip"
+  if [ "$(openssl dgst -sha512 -binary "$slozka/balicek.zip" | openssl base64 -A)" != "$otisk" ]; then
     echo "Stažený soubor je poškozený, spusťte příkaz znovu." >&2
     exit 1
   fi
-  ditto -x -k "$slozka/$soubor" "$slozka/nova"
+  ditto -x -k "$slozka/balicek.zip" "$slozka/nova"
   if ! codesign --verify --deep --strict -R="$podpis" "$slozka/nova/$app"; then
     echo "Aplikace nemá podpis LucidMarku, nic jsem neinstaloval." >&2
     exit 1
